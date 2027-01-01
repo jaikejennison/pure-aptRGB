@@ -1,67 +1,123 @@
-Pure-Apt RGB
-============
-#### A Package Manager Toolkit
-**Please Note:** Someone stumbling upon this *Github Repository* should be aware that this is a tool I made for myself (*however it now has become more of a crutch than a tool*).  It has also come in handy when setting up Ubuntu based VMs.  Please feel free to try it out, *but it's not going to knock your socks off or anything.*
+# Pure-Apt RGB
 
-# About
-Pure-Apt is a series of shell scripts that automates the more common *apt-get* and *aptitude* tasks.
+A collection of Bash tools for searching for, inspecting, and installing packages on Debian-based Linux systems.
 
-### Requirements
-1. Debian based Linux
-+ `aptitude`
-+ `apt-get`
-+ *sudo* privileges
+The project includes an interactive terminal menu plus standalone commands for common package-management tasks.
 
-# Running the Toolkit
-### Quick Start Guide
-1. Choose the option *Download the project as a zip file*
-+ Unzip the project.
-+ Open a terminal and paste the following text and press enter:
+> [!NOTE]
+> Pure-Apt is a personal utility that is still experimental. It uses `sudo` and can change system packages, so review commands and system changes before proceeding.
+
+## Requirements
+
+- Debian-based Linux, such as Ubuntu
+- `apt`
+- `aptitude`
+- `sudo`
+- A terminal with ANSI color support
+
+## Quick start
+
+Clone or download the project, open a terminal in the repository directory, and launch the interactive menu:
+
 ```bash
-cd ~/Downloads/pure-aptRGB
-./run.sh
+./pure-aptRGB-UI
 ```
 
-**Please Note:** The Quick Start Guide assumes your web browsers default downloads directory is configured to use the folder named `Downloads` under the User's `Home` directory.  This is typically the default location for most browsers.
+The menu provides package search, information, installation, updates, and an installed-application listing.
 
-### Quick Search:
-Usage:
-```bash
-./search-apt [package]
-```
-`search-apt` is a quick way to search for packages and review the results that is a but easier on the eye. This is especially true on fresh VMS with low display resolutions. It works by first taking the search string and highlighting it in the results.  Then the results are saved to a file called `search-apt.log`.  If the `search-apt.log` file already exists, it is first backed up to a file called `last_search-apt.log` before it is replaced.  This is useful with tools like diff.  The binary `More` is call automatically and you results are presented to you from the top.  This prevents the top results being cut off when the search results are bigger than the scroll back buffer.  Copy the following into the terminal execute Quick Search.
+## Standalone commands
 
-**Note:** Running the command without options will invoke *interactive mode*
+### Search for packages
+
+Run interactively:
+
 ```bash
-./search-apt
+./pure-aptRGB-search
 ```
 
-### Quick Install:
-Usage:
-```bash
-./install-apt [package-1 package-2 package-3 ...]
-```
-The `install-apt` is a quick way to install a package with minimal prompting.  It uses *-y* in order to minimize prompting.  Copy the following into the terminal execute Quick Search.
+Or pass a package name or search term:
 
-**Note:** Running the command without options will invoke *interactive mode*
 ```bash
-./install-apt
+./pure-aptRGB-search firefox
 ```
 
-### Safe Install:
-Usage:
-```bash
-./safe-install-apt [package-1 package-2 package-3 ...]
-```
-**Still in development**, the `safe-install-apt` currently is no different than using `apt-get install [package]`.  In the future I may wish to add additional information that will easily help the user discover dependency issues and potential breakage before installing.
+Results are written to `core/logs/search-apt.log` and a timestamped copy in `core/logs/`.
 
-**Note:** Running the command without options will invoke *interactive mode*
+### Install packages
+
+Run interactively:
+
 ```bash
-./safe-install-apt
+./pure-aptRGB-install
 ```
 
-## Contact Me
-Netowrk | Address
---------|--------
-**Twitter:** | @jaikejennison
-**IRC:** | @n_v83r
+Or pass one or more package names:
+
+```bash
+./pure-aptRGB-install firefox vlc
+```
+
+The standalone install command uses `sudo apt -y install`.
+
+### Inspect package information
+
+Run interactively:
+
+```bash
+./pure-aptRGB-info
+```
+
+Or pass a package name:
+
+```bash
+./pure-aptRGB-info firefox
+```
+
+Package information is written to `core/logs/info-apt.log` and a timestamped copy in `core/logs/`.
+
+### Safe install
+
+Run interactively:
+
+```bash
+./pure-aptRGB-safe-install
+```
+
+Or pass one or more package names:
+
+```bash
+./pure-aptRGB-safe-install firefox
+```
+
+This command currently uses `sudo apt install` and does not add dependency or breakage analysis. It is not a dry run.
+
+## Repository layout
+
+- `pure-aptRGB-UI` — interactive terminal menu
+- `pure-aptRGB-search` — package search
+- `pure-aptRGB-install` — package installation
+- `pure-aptRGB-safe-install` — standard APT installation with prompting
+- `pure-aptRGB-info` — package information
+- `core/` — menu and implementation scripts
+- `core/logs/` — search and package-information logs
+- `install` — reserved placeholder script
+
+## Troubleshooting
+
+If a script cannot run, make sure it is executable:
+
+```bash
+chmod +x pure-aptRGB-*
+chmod +x core/*.sh
+```
+
+Install the required package tools when missing:
+
+```bash
+sudo apt update
+sudo apt install apt aptitude sudo
+```
+
+## Contact
+
+- GitHub: [@jaikejennison](https://github.com/jaikejennison)
